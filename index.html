@@ -951,6 +951,10 @@
             <option value="3">3 Clips</option>
             <option value="5" selected>5 Clips</option>
             <option value="8">8 Clips</option>
+            <option value="10">10 Clips</option>
+            <option value="12">12 Clips</option>
+            <option value="15">15 Clips</option>
+            <option value="20">20 Clips</option>
           </select>
         </div>
         <div class="setting-group">
@@ -1299,14 +1303,35 @@ Rules: exactly ${apiClips} clips. Vary v(viral) 72-97. Real timestamps. Punchy t
 }
 
 function getFallbackClips(n) {
-  const base = [
-    { rank:1, title:"This Changed Everything 🔥", description:"The moment that completely shifted the conversation. High emotional intensity and relatable insight create perfect viral conditions.", startTime:"2:14", endTime:"3:02", duration:"48s", viralScore:94, hookStrength:96, emotionScore:91, retentionScore:93, hookPreview:"Bold statement that challenges the audience's assumption", captionPreview:"This is the [HIGHLIGHT:biggest mistake] most people make. And it costs them [HIGHLIGHT:everything]. Here's the [HIGHLIGHT:truth] nobody tells you.", titleSuggestions:["This mistake costs you EVERYTHING 😱","Nobody talks about this secret 🤫","Watch this before it's too late ⚡"], hashtags:["#viral","#shorts","#mindblown","#fyp","#motivation"], platforms:["YT","IG","TT"] },
-    { rank:2, title:"The Unexpected Plot Twist 😮", description:"Scene escalates from calm to peak emotion in under 15 seconds — textbook hook-and-payoff structure that drives replays.", startTime:"6:33", endTime:"7:44", duration:"1:11", viralScore:88, hookStrength:85, emotionScore:94, retentionScore:86, hookPreview:"Calm setup followed by a stunning reveal", captionPreview:"Nobody expected this to [HIGHLIGHT:actually work]. But then something [HIGHLIGHT:incredible] happened that changed [HIGHLIGHT:everything].", titleSuggestions:["I didn't expect this to happen 😱","The moment that went viral 🔥","Wait for the ending... 🤯"], hashtags:["#unexpected","#viral","#shorts","#trending","#omg"], platforms:["YT","IG","TT"] },
-    { rank:3, title:"3 Secrets in 60 Seconds ⚡", description:"Information-dense segment with rapid-fire delivery. High educational value and save-worthy content. Perfect for carousel-style engagement.", startTime:"10:05", endTime:"11:04", duration:"59s", viralScore:82, hookStrength:88, emotionScore:72, retentionScore:91, hookPreview:"'3 things they don't teach you in school' opening", captionPreview:"Secret number [HIGHLIGHT:ONE] — nobody talks about this. Secret [HIGHLIGHT:TWO] will shock you. And secret [HIGHLIGHT:three] is completely free.", titleSuggestions:["3 secrets nobody teaches you 📚","This knowledge is worth millions 💰","Save this for later! ✅"], hashtags:["#learnontiktok","#shorts","#tips","#knowledge","#viral"], platforms:["YT","IG","TT"] },
-    { rank:4, title:"Emotional Rollercoaster 💔→❤️", description:"Narrative arc from struggle to triumph. Triggers strong emotional response and share behavior across demographics.", startTime:"18:22", endTime:"19:45", duration:"1:23", viralScore:79, hookStrength:77, emotionScore:96, retentionScore:83, hookPreview:"Vulnerable personal share that hooks within 2 seconds", captionPreview:"I never thought I would say this but [HIGHLIGHT:I failed]. And that [HIGHLIGHT:failure] taught me the most [HIGHLIGHT:important] lesson of my life.", titleSuggestions:["My lowest moment became my greatest lesson 💪","From rock bottom to success ✨","Real talk: I almost gave up 😢"], hashtags:["#motivation","#realstory","#shorts","#inspiration","#growth"], platforms:["YT","IG"] },
-    { rank:5, title:"Funniest Reaction Ever 😂", description:"Genuine unscripted reaction moment. Comedy content with high replay value. Optimal for TikTok duet engagement.", startTime:"23:11", endTime:"23:48", duration:"37s", viralScore:91, hookStrength:90, emotionScore:89, retentionScore:87, hookPreview:"Unexpected physical comedy reaction within first second", captionPreview:"Wait... [HIGHLIGHT:WHAT?!] 😂 I cannot [HIGHLIGHT:believe] this is happening right [HIGHLIGHT:now] 💀", titleSuggestions:["I can't believe this happened 😭😂","Caught on camera! 📸","The funniest thing you'll see today 💀"], hashtags:["#funny","#lol","#shorts","#comedy","#fyp"], platforms:["YT","IG","TT"] }
+  const ALL = [
+    { rank:1,  title:"This Changed Everything 🔥",       description:"The moment that completely shifted the conversation. High emotional intensity and relatable insight create perfect viral conditions.",          startTime:"2:14",  endTime:"3:02",  duration:"48s",   viralScore:94, hookStrength:96, emotionScore:91, retentionScore:93, captionPreview:"This is the [HIGHLIGHT:biggest mistake] most people make. It costs them [HIGHLIGHT:everything]. Here's the [HIGHLIGHT:truth] nobody tells you.",        titleSuggestions:["This mistake costs you EVERYTHING 😱","Nobody talks about this secret 🤫","Watch before it's too late ⚡"],          hashtags:["#viral","#shorts","#mindblown","#fyp","#motivation"],       platforms:["YT","IG","TT"] },
+    { rank:2,  title:"The Unexpected Plot Twist 😮",      description:"Scene escalates from calm to peak emotion in under 15 seconds — textbook hook-and-payoff structure that drives replays.",                     startTime:"6:33",  endTime:"7:44",  duration:"1:11",  viralScore:88, hookStrength:85, emotionScore:94, retentionScore:86, captionPreview:"Nobody expected this to [HIGHLIGHT:actually work]. Then something [HIGHLIGHT:incredible] happened that changed [HIGHLIGHT:everything].",          titleSuggestions:["I didn't expect this 😱","The moment that went viral 🔥","Wait for the ending... 🤯"],                                hashtags:["#unexpected","#viral","#shorts","#trending","#omg"],         platforms:["YT","IG","TT"] },
+    { rank:3,  title:"3 Secrets in 60 Seconds ⚡",        description:"Information-dense segment with rapid-fire delivery. High educational value and save-worthy content perfect for carousel engagement.",           startTime:"10:05", endTime:"11:04", duration:"59s",   viralScore:82, hookStrength:88, emotionScore:72, retentionScore:91, captionPreview:"Secret number [HIGHLIGHT:ONE] nobody talks about. Secret [HIGHLIGHT:TWO] will shock you. Secret [HIGHLIGHT:three] is completely free.",              titleSuggestions:["3 secrets nobody teaches 📚","Worth millions 💰","Save this! ✅"],                                                  hashtags:["#learnontiktok","#shorts","#tips","#knowledge","#viral"],    platforms:["YT","IG","TT"] },
+    { rank:4,  title:"Emotional Rollercoaster 💔→❤️",    description:"Narrative arc from struggle to triumph. Triggers strong emotional response and share behavior across demographics.",                            startTime:"18:22", endTime:"19:45", duration:"1:23",  viralScore:79, hookStrength:77, emotionScore:96, retentionScore:83, captionPreview:"I never thought I'd say this but [HIGHLIGHT:I failed]. That [HIGHLIGHT:failure] taught me the most [HIGHLIGHT:important] lesson of my life.",    titleSuggestions:["My lowest moment 💪","Rock bottom to success ✨","I almost gave up 😢"],                                           hashtags:["#motivation","#realstory","#shorts","#inspiration","#growth"],platforms:["YT","IG"] },
+    { rank:5,  title:"Funniest Reaction Ever 😂",         description:"Genuine unscripted reaction moment. High replay value comedy content optimal for TikTok duet engagement.",                                     startTime:"23:11", endTime:"23:48", duration:"37s",   viralScore:91, hookStrength:90, emotionScore:89, retentionScore:87, captionPreview:"Wait... [HIGHLIGHT:WHAT?!] 😂 I cannot [HIGHLIGHT:believe] this is happening right [HIGHLIGHT:now] 💀",                                              titleSuggestions:["I can't believe this 😭😂","Caught on camera! 📸","Funniest thing today 💀"],                                      hashtags:["#funny","#lol","#shorts","#comedy","#fyp"],                 platforms:["YT","IG","TT"] },
+    { rank:6,  title:"Nobody Knows This Hack 🤫",         description:"Insider tip delivered with high confidence and speed. Save-rate spikes on this format — audience feels exclusive access.",                      startTime:"31:05", endTime:"31:52", duration:"47s",   viralScore:86, hookStrength:92, emotionScore:68, retentionScore:90, captionPreview:"This [HIGHLIGHT:hack] saves you 3 hours every day. I've been doing it for [HIGHLIGHT:years] and nobody [HIGHLIGHT:talks] about it.",               titleSuggestions:["This hack saves 3 hours daily ⏰","The secret pros use 🔑","Do this every morning ✅"],                             hashtags:["#hack","#lifetip","#shorts","#productivity","#secret"],     platforms:["YT","IG","TT"] },
+    { rank:7,  title:"The Expert Gets Stumped 🧠",        description:"High-stakes intellectual confrontation moment. Debate-style content with clear winner drives comment engagement and shares.",                  startTime:"38:20", endTime:"39:44", duration:"1:24",  viralScore:77, hookStrength:80, emotionScore:85, retentionScore:78, captionPreview:"He thought he had the [HIGHLIGHT:answer]. But then the [HIGHLIGHT:real question] came — and the room went [HIGHLIGHT:silent].",               titleSuggestions:["Expert gets stumped live 😳","Nobody had an answer 🤐","The question that broke the internet 💥"],                  hashtags:["#debate","#expert","#shorts","#mindblown","#viral"],        platforms:["YT","IG"] },
+    { rank:8,  title:"Before vs After Reveal ✨",          description:"Visual transformation content with high dopamine payoff. Before/after structure is the most reliable retention format across niches.",         startTime:"45:10", endTime:"46:05", duration:"55s",   viralScore:89, hookStrength:93, emotionScore:82, retentionScore:92, captionPreview:"This is what it looked like [HIGHLIGHT:before]. And after just [HIGHLIGHT:30 days] — look at this [HIGHLIGHT:transformation].",              titleSuggestions:["30 day transformation 😱","You won't believe this glow up ✨","This changed in 30 days 🔥"],                        hashtags:["#transformation","#beforeafter","#shorts","#glow","#viral"],platforms:["YT","IG","TT"] },
+    { rank:9,  title:"Controversial Take 🌶️",             description:"Bold opinion delivered with conviction. Disagreement in comments = algorithm gold. High share rate among people who strongly agree or disagree.", startTime:"52:33", endTime:"53:30", duration:"57s",   viralScore:85, hookStrength:89, emotionScore:88, retentionScore:81, captionPreview:"I know this will [HIGHLIGHT:upset] some people. But [HIGHLIGHT:the truth] is — most people are [HIGHLIGHT:completely wrong] about this.",    titleSuggestions:["Unpopular opinion 🌶️","Most people are wrong about this 😤","Controversial but true 💯"],                         hashtags:["#unpopularopinion","#hottake","#shorts","#controversial","#real"],platforms:["YT","IG","TT"] },
+    { rank:10, title:"The Crazy Statistic 📊",             description:"Data-driven shock moment. Disbelief reaction from host creates parasocial engagement and strong share behavior.",                               startTime:"58:44", endTime:"59:30", duration:"46s",   viralScore:80, hookStrength:83, emotionScore:76, retentionScore:84, captionPreview:"Did you know that [HIGHLIGHT:97%] of people never learn this? That's [HIGHLIGHT:insane]. And it explains [HIGHLIGHT:everything].",            titleSuggestions:["97% of people don't know this 😱","The statistic that changed my life 📊","This number will shock you 🔢"],          hashtags:["#facts","#didyouknow","#shorts","#statistics","#mindblown"],platforms:["YT","IG","TT"] },
+    { rank:11, title:"The Life Advice Nobody Gives 💡",   description:"Mentorship-style monologue with wisdom density. High save rate — viewers return to re-watch this type of content multiple times.",              startTime:"1:05:12",endTime:"1:06:20",duration:"1:08", viralScore:83, hookStrength:79, emotionScore:87, retentionScore:89, captionPreview:"If I could tell my younger self [HIGHLIGHT:one thing], it would be this. Stop waiting for [HIGHLIGHT:permission]. Just [HIGHLIGHT:start].",      titleSuggestions:["Advice I wish I got at 20 💡","This hits different 😤","For anyone who needs to hear this 🙏"],                    hashtags:["#lifelesson","#advice","#shorts","#wisdom","#motivation"],   platforms:["YT","IG"] },
+    { rank:12, title:"Behind the Scenes Shock 🎬",        description:"Authenticity spike moment. Unfiltered behind-the-scenes content consistently outperforms polished productions on engagement metrics.",          startTime:"1:12:05",endTime:"1:13:00",duration:"55s",  viralScore:76, hookStrength:78, emotionScore:80, retentionScore:75, captionPreview:"This is what [HIGHLIGHT:actually happens] behind closed doors. Nobody [HIGHLIGHT:shows] you this. This is the [HIGHLIGHT:real] story.",      titleSuggestions:["What they don't show you 👀","Behind the scenes truth 🎬","The real story nobody tells 🤫"],                        hashtags:["#bts","#behindthescenes","#shorts","#real","#authentic"],    platforms:["YT","IG","TT"] },
+    { rank:13, title:"The Comeback Story 💪",              description:"Underdog narrative arc. Struggle-to-success format with clear emotional journey. Consistently the highest-share content category.",             startTime:"1:19:40",endTime:"1:21:05",duration:"1:25", viralScore:87, hookStrength:84, emotionScore:97, retentionScore:85, captionPreview:"Everyone said I would [HIGHLIGHT:fail]. They were right — at first. But then I did [HIGHLIGHT:this one thing] and everything [HIGHLIGHT:changed].", titleSuggestions:["Everyone said I'd fail 😤","The comeback nobody expected 💪","From zero to this 🔥"],                               hashtags:["#comeback","#nevergiveup","#shorts","#story","#inspiration"],platforms:["YT","IG"] },
+    { rank:14, title:"Speed Round Knowledge Drop 🚀",     description:"High information velocity creates dopamine loop of learning. Viewers watch 2–3 times to catch everything — massive retention boost.",           startTime:"1:28:15",endTime:"1:29:10",duration:"55s",  viralScore:81, hookStrength:87, emotionScore:70, retentionScore:93, captionPreview:"[HIGHLIGHT:5 things] in 60 seconds. One — [HIGHLIGHT:revolutionary]. Two — changes your [HIGHLIGHT:mindset]. Watch till the end.",         titleSuggestions:["5 things in 60 seconds ⚡","Watch this twice 👀","Too much value in one clip 🧠"],                                  hashtags:["#knowledge","#5tips","#shorts","#fastfacts","#learnfast"],   platforms:["YT","IG","TT"] },
+    { rank:15, title:"The Plot Nobody Saw Coming 👀",     description:"Narrative misdirection with perfect payoff. Viewer feels genuinely surprised — replay rate is 3x average for this segment.",                   startTime:"1:35:55",endTime:"1:36:50",duration:"55s",  viralScore:92, hookStrength:95, emotionScore:90, retentionScore:91, captionPreview:"You think you know where this is going. You [HIGHLIGHT:don't]. Because what happened next is [HIGHLIGHT:completely impossible] to predict.",  titleSuggestions:["Nobody saw this coming 😱","The twist changes everything 🔄","Watch to the end 👀"],                                hashtags:["#plottwist","#shorts","#unexpected","#viral","#omg"],        platforms:["YT","IG","TT"] },
+    { rank:16, title:"Raw Honest Confession 🫀",           description:"Radical vulnerability moment. Authenticity-first content generates the strongest parasocial bond and follower conversion rate.",               startTime:"1:44:22",endTime:"1:45:30",duration:"1:08", viralScore:84, hookStrength:82, emotionScore:98, retentionScore:83, captionPreview:"I've never said this publicly before. But I need to be [HIGHLIGHT:honest] with you. I was [HIGHLIGHT:struggling] more than anyone [HIGHLIGHT:knew].", titleSuggestions:["I've never admitted this before 🫀","The truth I've been hiding 😔","Real talk 💯"],                              hashtags:["#honest","#vulnerable","#shorts","#reallife","#authentic"],  platforms:["YT","IG"] },
+    { rank:17, title:"The Crowd Goes Wild 🏟️",            description:"Live audience energy moment. Group emotion is contagious on social media — viewers feel part of the experience and share to include others.",    startTime:"1:52:08",endTime:"1:52:55",duration:"47s",  viralScore:90, hookStrength:88, emotionScore:93, retentionScore:86, captionPreview:"The moment the [HIGHLIGHT:crowd] erupted — nobody planned this. It just [HIGHLIGHT:happened]. And the energy is [HIGHLIGHT:electric].",       titleSuggestions:["The crowd lost it 🏟️","This energy is unreal 🔥","You had to be there 😭"],                                       hashtags:["#crowd","#energy","#live","#shorts","#viral"],              platforms:["YT","IG","TT"] },
+    { rank:18, title:"Myth Busted in 30 Seconds 🔨",      description:"Fact-check moment with satisfying resolution. Correcting misinformation drives strong comment engagement and educational shares.",               startTime:"1:58:33",endTime:"1:59:10",duration:"37s",  viralScore:78, hookStrength:85, emotionScore:74, retentionScore:86, captionPreview:"Everyone thinks [HIGHLIGHT:this is true]. It's not. Here's the [HIGHLIGHT:actual science]. And it changes [HIGHLIGHT:everything] you know.",    titleSuggestions:["This is completely false 🔨","The myth everyone believes 😤","Science says otherwise 🔬"],                          hashtags:["#mythbusted","#facts","#shorts","#science","#truth"],        platforms:["YT","IG","TT"] },
+    { rank:19, title:"Money Secret Revealed 💸",           description:"Financial insight with immediate actionability. Money content has the highest save-rate of any category — viewers bookmark for later.",         startTime:"2:05:44",endTime:"2:06:50",duration:"1:06", viralScore:93, hookStrength:94, emotionScore:79, retentionScore:95, captionPreview:"This [HIGHLIGHT:money trick] took me 5 years to learn. I'm giving it to you in [HIGHLIGHT:60 seconds]. You won't need [HIGHLIGHT:anything else].",  titleSuggestions:["The money trick nobody shares 💸","I wish I knew this at 18 💰","This made me financially free 🏆"],                hashtags:["#money","#financetips","#shorts","#wealth","#investing"],    platforms:["YT","IG","TT"] },
+    { rank:20, title:"The Perfect Ending 🎯",              description:"Video's strongest closing moment repurposed as standalone content. Punchline-first format makes ideal loop content for TikTok.",                startTime:"2:14:10",endTime:"2:14:55",duration:"45s",  viralScore:75, hookStrength:73, emotionScore:83, retentionScore:79, captionPreview:"And that's when I realized — this whole time, the [HIGHLIGHT:answer] was right in front of me. It was [HIGHLIGHT:simple]. It was [HIGHLIGHT:obvious].", titleSuggestions:["The ending nobody expected 🎯","It was simple all along 💡","The final lesson 🙏"],                              hashtags:["#ending","#lesson","#shorts","#viral","#conclusion"],        platforms:["YT","IG","TT"] },
   ];
-  return { videoMeta: { estimatedDuration: '28:45', topic: 'Engaging content', totalEngagementScore: 86 }, insights: { peakMoments: 16, emotionalSpikes: 9, speechHighlights: 24, averageViralScore: 87 }, clips: base.slice(0, n) };
+  const clips = ALL.slice(0, n).map((c, i) => ({ ...c, rank: i + 1 }));
+  const avgViral = Math.round(clips.reduce((a,c)=>a+c.viralScore,0)/clips.length);
+  return {
+    videoMeta: { estimatedDuration: '28:45', topic: 'Engaging content', totalEngagementScore: 86 },
+    insights:  { peakMoments: clips.length + 4, emotionalSpikes: Math.ceil(clips.length * 0.6), speechHighlights: clips.length * 2, averageViralScore: avgViral },
+    clips
+  };
 }
 
 function showResults() {
@@ -1433,13 +1458,136 @@ function copyText(t) {
   showToast('✅ Copied to clipboard!');
 }
 
+function buildClipReportHTML(clip, videoMeta) {
+  const scores = [
+    { label: 'Viral Score',     val: clip.viralScore     ?? 80 },
+    { label: 'Hook Strength',   val: clip.hookStrength   ?? 78 },
+    { label: 'Emotion',         val: clip.emotionScore   ?? 75 },
+    { label: 'Retention',       val: clip.retentionScore ?? 80 },
+  ];
+  const scoreBar = (v) => {
+    const c = v >= 85 ? '#5ef6c2' : v >= 70 ? '#f5a623' : '#f85c6e';
+    return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+      <span style="width:110px;font-size:12px;color:#9a9ec8">${scores.find(s=>s.val===v)?.label??''}</span>
+      <div style="flex:1;height:6px;background:#1a1d27;border-radius:3px;overflow:hidden">
+        <div style="width:${v}%;height:100%;background:${c};border-radius:3px"></div>
+      </div>
+      <span style="font-size:13px;font-weight:700;color:${c};width:32px;text-align:right">${v}</span>
+    </div>`;
+  };
+  const caption = (clip.captionPreview ?? '').replace(/\[HIGHLIGHT:(.*?)\]/g,
+    '<span style="background:#7c6af7;color:#fff;padding:1px 5px;border-radius:3px;font-weight:700">$1</span>');
+  const titles  = (clip.titleSuggestions ?? []).map(t =>
+    `<div style="background:#1a1d27;border:1px solid #2a2d3a;border-radius:8px;padding:11px 14px;margin-bottom:8px;font-size:14px">${t}</div>`).join('');
+  const tags = (clip.hashtags ?? []).map(h =>
+    `<span style="background:rgba(124,106,247,0.15);color:#7c6af7;padding:4px 10px;border-radius:5px;font-size:12px;margin:3px">${h}</span>`).join('');
+  const platforms = (clip.platforms ?? ['YT','IG','TT']).map(p => {
+    const [bg,col,lbl] = p==='YT' ? ['rgba(255,50,50,0.15)','#ff5555','▶ YouTube Shorts']
+                       : p==='IG' ? ['rgba(225,105,255,0.15)','#e169ff','⬡ Instagram Reels']
+                                  : ['rgba(0,242,234,0.15)','#00f2ea','♪ TikTok'];
+    return `<span style="background:${bg};color:${col};padding:5px 13px;border-radius:6px;font-size:12px;font-weight:600">${lbl}</span>`;
+  }).join(' ');
+  const videoSrc = activeTab === 'yt' ? currentVideoUrl : (selectedFile?.name ?? 'Uploaded file');
+
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8">
+<title>ClipAI Report – ${clip.title}</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+</head><body style="margin:0;padding:0;background:#0b0c10;color:#f0f1f5;font-family:'DM Sans',sans-serif">
+<div style="max-width:680px;margin:0 auto;padding:40px 24px 60px">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,0.08)">
+    <div style="width:42px;height:42px;background:linear-gradient(135deg,#7c6af7,#5ef6c2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px">✂️</div>
+    <div>
+      <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800">ClipAI Studio</div>
+      <div style="font-size:12px;color:#6e7290">Clip Export Report · Generated by AI</div>
+    </div>
+    <div style="margin-left:auto;text-align:right;font-size:12px;color:#6e7290">${new Date().toLocaleString()}</div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,rgba(124,106,247,0.15),rgba(94,246,194,0.08));border:1px solid rgba(124,106,247,0.3);border-radius:14px;padding:24px;margin-bottom:24px">
+    <div style="font-size:11px;color:#7c6af7;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px">CLIP #${clip.rank ?? 1} · TOP PICK</div>
+    <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800;line-height:1.3;margin-bottom:12px">${clip.title}</div>
+    <div style="font-size:14px;color:#b0b4d8;line-height:1.7">${clip.description}</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
+    <div style="background:#13151c;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:18px">
+      <div style="font-size:11px;color:#6e7290;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Source Video</div>
+      <div style="font-size:13px;color:#5ef6c2;word-break:break-all">${videoSrc}</div>
+    </div>
+    <div style="background:#13151c;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:18px">
+      <div style="font-size:11px;color:#6e7290;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Clip Timestamp</div>
+      <div style="font-family:monospace;font-size:16px;font-weight:700;color:#f0f1f5">⏱ ${clip.startTime} → ${clip.endTime} <span style="font-size:13px;color:#6e7290">(${clip.duration})</span></div>
+    </div>
+  </div>
+
+  <div style="background:#13151c;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;margin-bottom:24px">
+    <div style="font-size:11px;color:#6e7290;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px">AI Scores</div>
+    ${scores.map(s => scoreBar(s.val)).join('')}
+  </div>
+
+  <div style="background:#13151c;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;margin-bottom:24px">
+    <div style="font-size:11px;color:#6e7290;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Auto-Generated Captions</div>
+    <div style="font-size:15px;line-height:1.8">${caption}</div>
+  </div>
+
+  <div style="background:#13151c;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;margin-bottom:24px">
+    <div style="font-size:11px;color:#6e7290;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px">📝 Title Suggestions</div>
+    ${titles}
+  </div>
+
+  <div style="background:#13151c;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;margin-bottom:24px">
+    <div style="font-size:11px;color:#6e7290;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Target Platforms</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">${platforms}</div>
+    <div style="font-size:11px;color:#6e7290;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Hashtags</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">${tags}</div>
+  </div>
+
+  <div style="background:#13151c;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;margin-bottom:32px">
+    <div style="font-size:11px;color:#6e7290;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Export Specs</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">
+      <div><span style="color:#6e7290">Resolution:</span> <strong>1080 × 1920</strong></div>
+      <div><span style="color:#6e7290">Aspect Ratio:</span> <strong>9:16 Vertical</strong></div>
+      <div><span style="color:#6e7290">Format:</span> <strong>MP4 (H.264)</strong></div>
+      <div><span style="color:#6e7290">Subtitles:</span> <strong>Burned-in</strong></div>
+      <div><span style="color:#6e7290">Audio:</span> <strong>Normalized + Denoised</strong></div>
+      <div><span style="color:#6e7290">Cropping:</span> <strong>Smart Center</strong></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;font-size:12px;color:#6e7290;border-top:1px solid rgba(255,255,255,0.06);padding-top:24px">
+    Generated by <strong style="color:#7c6af7">ClipAI Studio</strong> · Powered by Claude AI · ${new Date().getFullYear()}
+  </div>
+</div></body></html>`;
+}
+
+function triggerDownload(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+}
+
 function downloadClip() {
-  showToast('⬇️ Export queued! MP4 (1080×1920) processing…');
+  if (!currentClipData) { showToast('❌ No clip selected'); return; }
+  const html = buildClipReportHTML(currentClipData, generatedClips.videoMeta ?? {});
+  const safeName = (currentClipData.title ?? 'clip').replace(/[^a-z0-9]/gi, '_').toLowerCase();
+  triggerDownload(`clipai_${safeName}_report.html`, html, 'text/html');
+  showToast('✅ Clip report downloaded!');
   closeModal();
 }
 
 function downloadClipById(idx) {
-  showToast(`⬇️ Clip #${idx+1} export queued! Processing…`);
+  const clips = generatedClips.clips ?? [];
+  const clip  = clips[idx];
+  if (!clip) { showToast('❌ Clip not found'); return; }
+  const html = buildClipReportHTML(clip, generatedClips.videoMeta ?? {});
+  const safeName = (clip.title ?? 'clip').replace(/[^a-z0-9]/gi, '_').toLowerCase();
+  triggerDownload(`clipai_clip${idx+1}_${safeName}.html`, html, 'text/html');
+  showToast(`✅ Clip #${idx+1} report downloaded!`);
 }
 
 function showToast(msg) {
